@@ -70,19 +70,12 @@
       --archive-red: #984b3c;
       --archive-gold: #9c7139;
       --archive-line: #b6aa8e;
-      background: #20231f;
-      color: #ece5d5;
-    }
-    body.watchface-dossier::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: .42;
+      background-color: #20231f;
       background-image:
         radial-gradient(ellipse at 18% 8%, rgba(147, 104, 55, .18), transparent 42%),
         repeating-linear-gradient(0deg, transparent 0 5px, rgba(240, 230, 207, .018) 5px 6px);
+      background-attachment: fixed;
+      color: #ece5d5;
     }
     body.watchface-dossier header {
       background: rgba(32, 35, 31, .96);
