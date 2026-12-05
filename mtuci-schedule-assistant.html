@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Инженерный кейс MTUCI Schedule Assistant: настольное Windows-приложение на Python для получения и отображения расписания МТУСИ через API.">
+  <meta name="theme-color" content="#0c1014">
+  <title>MTUCI Schedule Assistant — инженерный кейс</title>
+  <style>
+    :root {
+      color-scheme:dark;
+      --bg:#0c1014; --panel:#131a20; --panel-raised:#182129;
+      --text:#edf0ec; --muted:#a1adb0; --subtle:#718087;
+      --line:#334149; --line-soft:rgba(151,178,185,.17);
+      --accent:#8edff0; --warm:#d6ad89; --max:1060px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { position:relative; isolation:isolate; margin:0; background:var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; text-rendering:optimizeLegibility; }
+    body::before { content:""; position:absolute; inset:0 0 auto; height:760px; pointer-events:none; opacity:.3; background-image:linear-gradient(rgba(142,223,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(142,223,240,.05) 1px,transparent 1px),radial-gradient(ellipse at 76% 8%,rgba(53,104,117,.24),transparent 54%); background-size:48px 48px,48px 48px,auto; mask-image:linear-gradient(to bottom,#000 0%,transparent 94%); z-index:-1; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { color:#c6f4fb; }
+    a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:2px; }
+    img { display:block; max-width:100%; height:auto; }
+    .wrap { width:min(calc(100% - 40px),var(--max)); margin:0 auto; }
+    .skip-link { position:absolute; left:-9999px; top:8px; z-index:10; padding:8px 12px; background:var(--text); color:var(--bg); }
+    .skip-link:focus { left:12px; }
+    header { border-bottom:1px solid var(--line); background:rgba(12,16,20,.94); }
+    nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .brand { display:inline-flex; align-items:center; gap:10px; color:var(--text); min-width:0; font-size:.8rem; font-weight:750; letter-spacing:.1em; }
+    .brand-mark { display:grid; place-items:center; width:32px; height:32px; flex:0 0 auto; border:1px solid var(--accent); color:var(--accent); font:800 .68rem/1 ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .navlinks { display:flex; gap:18px; flex-wrap:wrap; font-size:.88rem; color:var(--muted); }
+    .navlinks a { color:var(--muted); }
+    .navlinks a:hover { color:var(--text); }
+    main { padding:50px 0 72px; }
+    .eyebrow,.mono,.number,.caption-label { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .eyebrow { color:var(--accent); font-size:.7rem; font-weight:750; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { max-width:850px; margin:14px 0 20px; font-size:clamp(2.6rem,6.6vw,4.8rem); line-height:1; letter-spacing:-.06em; font-weight:760; }
+    h2 { margin:0 0 14px; font-size:clamp(1.5rem,3.3vw,2.1rem); line-height:1.15; letter-spacing:-.035em; }
+    h3 { margin:0 0 8px; font-size:1.04rem; line-height:1.35; }
+    p { margin:0 0 14px; }
+    .lead { max-width:780px; color:#c5ced0; font-size:1.11rem; line-height:1.75; }
+    .status { display:inline-flex; gap:8px; align-items:center; margin:16px 0 28px; padding:6px 10px; border:1px solid #43515f; color:#d5ddde; font-size:.8rem; }
+    .status::before { content:""; width:6px; height:6px; background:var(--warm); flex:0 0 auto; }
+    .hero-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr); align-items:start; gap:20px; margin-bottom:58px; }
+    .hero-image { margin:0; padding:12px; border:1px solid var(--line); background:var(--panel); min-width:0; }
+    .hero-image a { display:block; }
+    .hero-image img { width:100%; background:#c2cabb; }
+    .caption { margin:9px 2px 0; color:var(--muted); font-size:.79rem; line-height:1.5; }
+    .facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .fact,.panel { min-width:0; padding:15px; background:var(--panel); border:1px solid var(--line); }
+    .fact .label { display:block; margin-bottom:5px; color:var(--muted); font-size:.74rem; }
+    .fact strong { display:block; overflow-wrap:anywhere; font-size:.9rem; }
+    .fact.note-fact { grid-column:1/-1; }
+    .section { padding:0 0 54px; scroll-margin-top:20px; }
+    .section-head { max-width:800px; margin-bottom:22px; }
+    .section-head p { color:var(--muted); }
+    .number { margin-bottom:8px; color:var(--warm); font-size:.69rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
+    .three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .panel p:last-child { margin-bottom:0; }
+    .muted { color:var(--muted); }
+    .pipeline { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; counter-reset:step; }
+    .pipeline-step { position:relative; min-width:0; padding:15px 13px 13px; border-top:2px solid var(--accent); background:var(--panel); }
+    .pipeline-step::before { counter-increment:step; content:"0" counter(step); display:block; margin-bottom:14px; color:var(--warm); font:750 .68rem/1.2 ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .pipeline-step strong { display:block; font-size:.88rem; line-height:1.35; }
+    .pipeline-step span { display:block; margin-top:7px; color:var(--muted); font-size:.78rem; line-height:1.45; }
+    .code-flow { overflow-x:auto; padding:17px 19px; border:1px solid var(--line); background:#10171d; color:#c5ced0; font: .82rem/1.8 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre; }
+    .gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .frame-card { min-width:0; margin:0; padding:12px; border:1px solid var(--line); background:var(--panel); }
+    .frame-card a { display:block; }
+    .frame-card img { width:100%; background:var(--panel-raised); }
+    .frame-card figcaption { padding:12px 3px 2px; }
+    .caption-label { display:block; margin-bottom:6px; color:var(--warm); font-size:.67rem; font-weight:750; letter-spacing:.1em; }
+    ul,ol { margin:8px 0 0; padding-left:22px; }
+    li { margin-bottom:8px; color:#c5ced0; }
+    .note { margin-top:18px; border-left:3px solid var(--accent); padding:4px 0 4px 15px; color:#c5ced0; }
+    .notice { margin-top:18px; padding:17px; border:1px solid #5e4c3b; background:#211d1a; }
+    .notice h3 { color:#e4c09b; }
+    .notice p { margin-bottom:0; color:#d0c3b6; }
+    .links { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .link { display:inline-block; padding:9px 12px; border:1px solid #3d5360; }
+    footer { border-top:1px solid var(--line); padding:22px 0 34px; color:var(--muted); font-size:.82rem; }
+    @media(max-width:850px) { .hero-grid{grid-template-columns:1fr}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.fact.note-fact{grid-column:auto}.three{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(3,minmax(0,1fr))} }
+    @media(max-width:600px) { .wrap{width:min(calc(100% - 28px),var(--max))} main{padding:36px 0 52px} nav{padding:12px 0;align-items:flex-start}.navlinks{gap:12px;font-size:.8rem}.two,.gallery{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact.note-fact{grid-column:1/-1}.pipeline{grid-template-columns:1fr 1fr}.lead{font-size:1rem} }
+    @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Основная навигация">
+        <a class="brand" href="index.html" aria-label="Portfolio — главная"><span class="brand-mark" aria-hidden="true">PA</span><span>PORTFOLIO / PERSONAL ARCHIVE</span></a>
+        <div class="navlinks"><a href="index.html#projects">Проекты</a><a href="index.html#about">О портфолио</a><a href="https://github.com/arthurpyshniy-design/Portfolio">Исходный код сайта ↗</a></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section aria-labelledby="case-title">
+      <div class="eyebrow">CASE 002 / Software / Windows application</div>
+      <h1 id="case-title">MTUCI Schedule Assistant</h1>
+      <p class="lead">Настольное приложение для просмотра ближайших практических и лабораторных занятий группы БРТ2604. Оно получает расписание с сайта МТУСИ через API, отбирает нужные занятия и показывает их в компактном графическом интерфейсе.</p>
+      <span class="status">Версия 1.0.0 · Windows EXE запущен и проверен вручную</span>
+
+      <div class="hero-grid">
+        <figure class="hero-image">
+          <a href="assets/mtuci-schedule-assistant/app-loaded.png"><img src="assets/mtuci-schedule-assistant/app-loaded.png" alt="Реальное окно MTUCI Schedule Assistant после успешной загрузки: указано 58 найденных занятий, показаны карточки ближайших практики и лабораторной и список следующих занятий"></a>
+          <figcaption class="caption">Реальное приложение после успешного запроса. Число 58 и видимые занятия относятся к снимку проверки от 5 декабря 2026 года, а не к постоянно актуальному расписанию.</figcaption>
+        </figure>
+        <div class="facts" aria-label="Краткие сведения о проекте">
+          <div class="fact"><span class="label">Платформа</span><strong>Windows</strong></div>
+          <div class="fact"><span class="label">Язык</span><strong>Python</strong></div>
+          <div class="fact"><span class="label">Интерфейс</span><strong>Tkinter</strong></div>
+          <div class="fact"><span class="label">Получение данных</span><strong>Requests + API</strong></div>
+          <div class="fact"><span class="label">Сборка</span><strong>PyInstaller</strong></div>
+          <div class="fact"><span class="label">Релиз</span><strong>v1.0.0</strong></div>
+          <div class="fact note-fact"><span class="label">Статус материалов</span><strong>Исходники и EXE-релиз находятся в приватном репозитории. Публично доступны эта страница и иллюстрации кейса.</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="task">
+      <div class="section-head"><div class="eyebrow">01 / Задача и ограничения</div><h2>Сделать расписание быстрым для чтения</h2><p>Цель — не создать универсальную учебную платформу, а решить одну конкретную задачу: после обновления быстро понять, какая практика и лабораторная предстоят, и посмотреть остальные занятия дальше по времени.</p></div>
+      <div class="three">
+        <article class="panel"><div class="number">Constraint 01</div><h3>Источник — внешний API</h3><p class="muted">Получение данных зависит от сайта МТУСИ, HTTP-запроса, временного sessid и текущего формата ответа. Приложение должно сообщать об ошибках сети, а не завершаться аварийно.</p></article>
+        <article class="panel"><div class="number">Constraint 02</div><h3>Только нужные типы</h3><p class="muted">Первая версия показывает практические и лабораторные занятия. Лекции не включены, а учебная группа БРТ2604 задаётся в коде.</p></article>
+        <article class="panel"><div class="number">Constraint 03</div><h3>Интерфейс не должен зависать</h3><p class="muted">Сетевой запрос может занимать секунды. Поэтому загрузка выполняется отдельно от главного цикла Tkinter.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="design">
+      <div class="section-head"><div class="eyebrow">02 / Дизайн</div><h2>«Бюро учебного дня»</h2><p>Визуальная система основана на строгой иерархии информации и спокойных поверхностях, а архивная отметка добавляет авторский характер. Референсы использовались как источник принципов, а не как повод копировать интерфейс чужого произведения.</p></div>
+      <div class="two">
+        <article class="panel"><div class="number">Visual system</div><h3>Сдержанная палитра и типографика</h3><p class="muted">Фон — <code>#EAE8DF</code>, поверхности — <code>#C2CABB</code>, основной акцент — <code>#435A2C</code>, текст — <code>#343D37</code>, разделители — <code>#A2AD9A</code>. Для интерфейса используется Golos Text, а при его отсутствии — Segoe UI. Терракотовый <code>#9B5745</code> оставлен для ошибки.</p></article>
+        <article class="panel"><div class="number">Information hierarchy</div><h3>Сначала ближайшие занятия</h3><p class="muted">Две карточки отвечают на вопросы «когда следующая практика?» и «когда следующая лабораторная?». Список ниже даёт обзор остальных подходящих занятий. Длинные названия проверялись на данных API и учитывались при настройке макета.</p></article>
+      </div>
+      <div class="gallery" style="margin-top:14px">
+        <figure class="frame-card">
+          <a href="assets/mtuci-schedule-assistant/figma-ui-wireframe.png"><img loading="lazy" src="assets/mtuci-schedule-assistant/figma-ui-wireframe.png" alt="Скриншот страницы Schedule Assistant — Wireframe v1 в Figma с шапкой, двумя карточками занятий и списком расписания"></a>
+          <figcaption><span class="caption-label">FIGMA / WIREFRAME</span><strong>Макет интерфейса</strong><p class="caption">Это проектный макет с демонстрационными данными и датами того этапа. Он показывает структуру и иерархию, а не состояние работающей программы.</p></figcaption>
+        </figure>
+        <figure class="frame-card">
+          <a href="assets/mtuci-schedule-assistant/figma-visual-concept.png"><img loading="lazy" src="assets/mtuci-schedule-assistant/figma-visual-concept.png" alt="Скриншот визуальной концепции Figma: выбранная палитра, изучение знака приложения и варианты пустых состояний"></a>
+          <figcaption><span class="caption-label">FIGMA / VISUAL CONCEPT</span><strong>Визуальное направление</strong><p class="caption">Палитра, знак архивной отметки и различие между состояниями «ещё не загружено» и «занятий больше нет».</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="implementation">
+      <div class="section-head"><div class="eyebrow">03 / Реализация</div><h2>От ответа API к строке расписания</h2><p>Обработка данных отделена от представления. Интерфейс обновляется из общего списка занятий, а демонстрационные записи удалены из рабочего рендеринга.</p></div>
+      <div class="pipeline" aria-label="Этапы обработки расписания">
+        <div class="pipeline-step"><strong>Запрос страницы</strong><span>Получить cookies и временный sessid.</span></div>
+        <div class="pipeline-step"><strong>Вызов API</strong><span>Отправить запрос для группы БРТ2604.</span></div>
+        <div class="pipeline-step"><strong>Разбор данных</strong><span>Проверить структуру ответа и поля занятия.</span></div>
+        <div class="pipeline-step"><strong>Фильтрация</strong><span>Оставить не завершившиеся практики и лабораторные; отсортировать по времени.</span></div>
+        <div class="pipeline-step"><strong>Отображение</strong><span>Передать события карточкам и прокручиваемому списку.</span></div>
+      </div>
+      <div class="code-flow" style="margin-top:14px" aria-label="Схема потоков выполнения">UI / Tkinter
+   │
+   ├── кнопка «Обновить»
+   │        ↓
+   │   фоновый Thread → HTTP-запрос к МТУСИ
+   │        ↓
+   └── root.after() ← обработанные события / ошибка
+            ↓
+       главный поток обновляет карточки и список</div>
+      <div class="two" style="margin-top:14px">
+        <article class="panel"><h3>Защита отзывчивости</h3><p class="muted">Сетевой запрос запускается в фоновом потоке. Изменения интерфейса передаются обратно через <code>root.after()</code>, чтобы не обновлять Tkinter напрямую из фонового потока.</p></article>
+        <article class="panel"><h3>Одна модель данных для UI</h3><p class="muted">Карточки ближайших занятий и список используют <code>self.events</code>. Это убирает расхождение между живыми данными API и старым демонстрационным списком.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="verification">
+      <div class="section-head"><div class="eyebrow">04 / Проверка</div><h2>Что действительно проверено</h2><p>Версия 1.0.0 прошла практическую проверку на компьютере автора. Ниже — ручные сценарии, выполненные во время разработки, а не заявление о наличии полной автоматизированной тестовой инфраструктуры.</p></div>
+      <div class="two">
+        <article class="panel"><div class="number">PASS / 01</div><h3>Запуск и обновление</h3><p class="muted">Приложение запускалось из исходного кода и из собранного Windows EXE. Запрос к API успешно вернул реальные занятия, и пользователь подтвердил, что сборка работает.</p></article>
+        <article class="panel"><div class="number">PASS / 02</div><h3>Ошибка сети</h3><p class="muted">После загрузки расписания соединение отключалось. Приложение показывало ошибку, не закрывалось и сохраняло ранее загруженные в текущем сеансе данные. После восстановления сети повторное обновление сработало.</p></article>
+        <article class="panel"><div class="number">PASS / 03</div><h3>Синтаксис и Git</h3><p class="muted">Проверялись <code>python -m py_compile</code> и <code>git diff --check</code>. Рабочая версия сохранялась последовательными коммитами и была отмечена тегом v1.0.0.</p></article>
+        <article class="panel"><div class="number">OBSERVED / 04</div><h3>Ответ на границе месяцев</h3><p class="muted">5 декабря 2026 года диагностические запросы показывали в ответе API даты следующего месяца. Это наблюдение относится к конкретным ответам во время проверки: оно не гарантирует, что формат диапазона API всегда останется таким.</p></article>
+      </div>
+      <div class="gallery" style="margin-top:14px">
+        <figure class="frame-card">
+          <a href="assets/mtuci-schedule-assistant/app-startup.webp"><img loading="lazy" src="assets/mtuci-schedule-assistant/app-startup.webp" alt="Запущенное окно приложения перед обновлением с приглашением нажать кнопку и пустыми карточками"></a>
+          <figcaption><span class="caption-label">RUNTIME / INITIAL STATE</span><strong>До первой загрузки</strong><p class="caption">Реальный скриншот Windows-приложения: пользователь видит, какое действие нужно выполнить, до появления данных.</p></figcaption>
+        </figure>
+        <figure class="frame-card">
+          <a href="assets/mtuci-schedule-assistant/app-loaded.png"><img loading="lazy" src="assets/mtuci-schedule-assistant/app-loaded.png" alt="Запущенное приложение после загрузки расписания из API"></a>
+          <figcaption><span class="caption-label">RUNTIME / DATA LOADED</span><strong>После ответа API</strong><p class="caption">Реальный скриншот программы с карточками ближайших занятий и списком расписания.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="result">
+      <div class="section-head"><div class="eyebrow">05 / Результат и ограничения</div><h2>Законченная первая версия — не универсальная система расписания</h2></div>
+      <div class="two">
+        <article class="panel"><div class="number">Outcome</div><h3>Что получилось</h3>
+          <ul>
+            <li>Графическое Windows-приложение на Python.</li>
+            <li>Получение расписания МТУСИ через HTTP API.</li>
+            <li>Динамические карточки и прокручиваемый список для лабораторных и практических.</li>
+            <li>Индикаторы обновления, пустого состояния и ошибки.</li>
+            <li>Собранный EXE, который запускался и проверялся вручную.</li>
+          </ul>
+        </article>
+        <article class="panel"><div class="number">Limitations</div><h3>Что пока не реализовано</h3>
+          <ul>
+            <li>Выбор учебной группы из интерфейса — группа зафиксирована в коде.</li>
+            <li>Отображение лекций и других типов занятий.</li>
+            <li>Сохранение последнего расписания между перезапусками.</li>
+            <li>Автоматическое обновление и локальный кэш.</li>
+            <li>Гарантия совместимости при изменениях сайта или API МТУСИ.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">Загруженное расписание сохраняется только в памяти текущего сеанса. Если API недоступно после перезапуска, прошлый список не восстановится. Это ограничение версии 1.0.0, а не скрытая функция.</p>
+      <div class="notice"><h3>Доступность исходников</h3><p>Исходный репозиторий проекта и бинарный GitHub Release пока приватные. На публичной странице размещены скриншоты и описание проверенного поведения, но не обещан открытый исходный код или публичная загрузка EXE.</p></div>
+    </section>
+
+    <section class="section" id="contribution">
+      <div class="section-head"><div class="eyebrow">06 / Вклад и инструменты</div><h2>Что показывает этот проект</h2></div>
+      <div class="two">
+        <article class="panel"><h3>Инструменты</h3><p class="muted">Python · Requests · Tkinter · Thread и <code>root.after()</code> · Figma · Git · GitHub · PyInstaller.</p></article>
+        <article class="panel"><h3>Работа с ИИ</h3><p class="muted">Разработка велась итеративно с помощью ChatGPT: изменения проверялись запуском приложения, а ошибки исправлялись по трассировкам. Автор участвовал в построении алгоритмической основы, выборе концепции интерфейса, проверке данных и принятии решений о готовности первой версии. Проект корректно описывать как работу с AI-assisted coding, а не как код, полностью написанный вручную без помощи инструментов.</p></article>
+      </div>
+      <div class="links"><a class="link" href="index.html#projects">← Вернуться к проектам</a><a class="link" href="https://github.com/arthurpyshniy-design/Portfolio">Исходный код сайта ↗</a></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Portfolio / CASE 002 · MTUCI Schedule Assistant · Windows application / v1.0.0</div></footer>
+</body>
+</html>

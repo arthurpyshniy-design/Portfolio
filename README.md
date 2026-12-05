@@ -7,9 +7,11 @@ A public index of projects across engineering, software, design, and creative sy
 - `index.html` — portfolio homepage.
 - `DESIGN_SYSTEM.md` — visual, content, accessibility, and publication rules for the portfolio.
 - `portfolio-case.html` — case study documenting the purpose, implementation, constraints, and current limitations of this site.
-- `xiaomi-watch-s5.html` — first detailed creative-design case study.
+- `xiaomi-watch-s5.html` — detailed creative-design case study.
+- `mtuci-schedule-assistant.html` — detailed software/engineering case study.
 - `PROJECT_ENTRY_TEMPLATE.md` — reusable template for recording ideas, prototypes, paused projects, and completed work.
-- Project source code and detailed materials remain in their own repositories or private/local storage.
+- `assets/mtuci-schedule-assistant/` — published screenshots for the Schedule Assistant case.
+- Project source code and private binaries remain in their own repositories or private/local storage.
 
 ## Publish with GitHub Pages
 
@@ -28,4 +30,4 @@ Do not publish private source code, personal data, secrets, or team materials wi
 
 ## Current status
 
-The homepage and two detailed case pages form the current public site. The catalog currently has two additional project records; not every project has a detailed case page, a public repository, or an independently verified result. New entries can be created before a project is finished using `PROJECT_ENTRY_TEMPLATE.md`.
+The homepage and three detailed case pages form the current public site. The catalog currently has three additional project records; not every project has a public source repository or an independently verified result. New entries can be created before a project is finished using `PROJECT_ENTRY_TEMPLATE.md`.

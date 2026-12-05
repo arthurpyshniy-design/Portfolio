@@ -84,6 +84,7 @@
     .card h3 { margin:0 0 10px; font-size:1.32rem; letter-spacing:-.035em; line-height:1.15; }
     .card p { margin:0 0 18px; color:var(--muted); font-size:.9rem; }
     .card-visual { width:100%; min-height:76px; margin:0 0 18px; padding:12px 0; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
+    .card-image { display:block; width:100%; height:132px; margin:0 0 16px; object-fit:cover; object-position:top left; border:1px solid var(--line); background:var(--surface); }
     .flow-label { display:block; margin-bottom:10px; color:var(--subtle); font:700 .59rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.1em; }
     .context-flow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:start; gap:4px; }
     .context-node { position:relative; min-width:0; color:var(--muted); font:600 .56rem/1.35 ui-monospace,SFMono-Regular,Consolas,monospace; text-align:center; overflow-wrap:anywhere; }
@@ -180,8 +181,8 @@
         </div>
         <aside class="archive-index" aria-label="Индекс архива">
           <div class="index-head"><span>ARCHIVE INDEX</span><span>SITE / v1.2</span></div>
-          <div class="index-row"><span class="index-value">02</span><span class="index-label">других проекта в каталоге</span></div>
-          <div class="index-row"><span class="index-value">02</span><span class="index-label">опубликованных подробных кейса</span></div>
+          <div class="index-row"><span class="index-value">03</span><span class="index-label">других проекта в каталоге</span></div>
+          <div class="index-row"><span class="index-value">03</span><span class="index-label">опубликованных подробных кейса</span></div>
           <div class="index-row"><span class="index-value">01</span><span class="index-label">избранный проект на первом плане</span></div>
           <div class="index-foot">INDEX / IN PROGRESS</div>
         </aside>
@@ -230,6 +231,14 @@
             </div>
             <span class="status">Долгосрочное творческое направление</span>
           </article>
+          <article class="card">
+            <div class="card-top"><span class="card-id">ENTRY / 004</span><span class="card-type">Software · Windows</span></div>
+            <h3>MTUCI Schedule Assistant</h3>
+            <p>Настольное приложение на Python для просмотра ближайших практических и лабораторных занятий. Получает расписание через API МТУСИ и показывает данные в собственном интерфейсе.</p>
+            <img class="card-image" src="assets/mtuci-schedule-assistant/app-loaded.png" alt="Скриншот MTUCI Schedule Assistant с загруженным расписанием, двумя карточками занятий и прокручиваемым списком">
+            <a class="about-link" href="mtuci-schedule-assistant.html">Открыть кейс ↗</a>
+            <span class="status">Завершён · v1.0.0 · EXE проверен вручную</span>
+          </article>
         </div>
         <div class="catalog-notes" aria-label="Принципы чтения каталога">
           <div class="catalog-note"><span class="catalog-note-number">A</span><div><strong>Можно фиксировать рано</strong><p>Идея или прототип уже заслуживает записи, если у неё есть цель и следующий шаг.</p></div></div>
@@ -254,6 +263,6 @@
       </div>
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><span>© 2026 Arthur Pyshniy · <a href="https://github.com/arthurpyshniy-design">GitHub profile ↗</a></span><span class="footer-mark">PORTFOLIO / INDEX 001–003</span></div></footer>
+  <footer><div class="wrap footer-inner"><span>© 2026 Arthur Pyshniy · <a href="https://github.com/arthurpyshniy-design">GitHub profile ↗</a></span><span class="footer-mark">PORTFOLIO / INDEX 001–004</span></div></footer>
 </body>
 </html>
