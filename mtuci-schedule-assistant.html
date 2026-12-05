@@ -84,9 +84,232 @@
     @media(max-width:850px) { .hero-grid{grid-template-columns:1fr}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.fact.note-fact{grid-column:auto}.three{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(3,minmax(0,1fr))} }
     @media(max-width:600px) { .wrap{width:min(calc(100% - 28px),var(--max))} main{padding:36px 0 52px} nav{padding:12px 0;align-items:flex-start}.navlinks{gap:12px;font-size:.8rem}.two,.gallery{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact.note-fact{grid-column:1/-1}.pipeline{grid-template-columns:1fr 1fr}.lead{font-size:1rem} }
     @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} }
+  
+    /* EXPERIMENT: project-specific art direction inspired by "Бюро учебного дня".
+       Shared site navigation/footer remain dark; the case body uses the app's own
+       warm-grey, sage and olive palette. */
+    body.schedule-bureau {
+      --bureau-bg: #1d2822;
+      --bureau-paper: #eae8df;
+      --bureau-surface: #f3f1e8;
+      --bureau-sage: #c2cabb;
+      --bureau-olive: #435a2c;
+      --bureau-ink: #343d37;
+      --bureau-muted: #59645b;
+      --bureau-line: #a2ad9a;
+      --bureau-terra: #9b5745;
+      background-color: var(--bureau-bg);
+      background-image:
+        radial-gradient(ellipse at 12% 0%, rgba(86, 112, 80, .24), transparent 44%),
+        linear-gradient(135deg, transparent 0 49.5%, rgba(194, 202, 187, .025) 49.5% 50%, transparent 50% 100%);
+      color: #e4e9dc;
+    }
+    body.schedule-bureau header {
+      background: rgba(29, 40, 34, .96);
+      border-color: #445247;
+    }
+    body.schedule-bureau .brand-mark {
+      border-color: #9eaf93;
+      color: #c2cabb;
+    }
+    body.schedule-bureau .navlinks a { color: #c4cdc0; }
+    body.schedule-bureau .navlinks a:hover { color: #f3f1e8; }
+    body.schedule-bureau a:focus-visible {
+      outline-color: #c2cabb;
+    }
+    main.schedule-case.wrap {
+      position: relative;
+      width: min(calc(100% - 48px), 1160px);
+      margin: 34px auto 72px;
+      padding: clamp(24px, 5vw, 56px);
+      overflow: hidden;
+      color: var(--bureau-ink);
+      background: var(--bureau-paper);
+      background-image:
+        linear-gradient(90deg, rgba(67, 90, 44, .055), transparent 54px),
+        repeating-linear-gradient(0deg, transparent 0 35px, rgba(67, 90, 44, .028) 35px 36px);
+      border: 1px solid #778673;
+      border-top: 8px solid var(--bureau-olive);
+      box-shadow: 0 22px 70px rgba(0, 0, 0, .28);
+    }
+    main.schedule-case::before {
+      content: "SCHEDULE ASSISTANT  /  PROJECT RECORD  /  RELEASE 1.0.0";
+      display: block;
+      padding: 0 0 14px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--bureau-line);
+      color: var(--bureau-olive);
+      font: 750 .7rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .105em;
+    }
+    main.schedule-case .eyebrow {
+      color: var(--bureau-olive);
+      font-size: .71rem;
+      letter-spacing: .11em;
+    }
+    main.schedule-case h1,
+    main.schedule-case h2 {
+      color: var(--bureau-ink);
+      text-wrap: balance;
+    }
+    main.schedule-case h1 {
+      max-width: 930px;
+      font-size: clamp(2.65rem, 5.7vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+    }
+    main.schedule-case h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      line-height: 1.15;
+      letter-spacing: -.04em;
+    }
+    main.schedule-case h3,
+    main.schedule-case strong { color: var(--bureau-ink); }
+    main.schedule-case p { color: var(--bureau-muted); }
+    main.schedule-case .lead {
+      max-width: 820px;
+      color: #465248;
+      font-size: clamp(1.04rem, 1.5vw, 1.18rem);
+      line-height: 1.72;
+      border-left: 3px solid var(--bureau-olive);
+      padding-left: 18px;
+      margin: 22px 0 8px;
+    }
+    main.schedule-case .status {
+      padding: 8px 12px;
+      margin: 16px 0 30px;
+      color: #34442f;
+      background: rgba(194, 202, 187, .48);
+      border: 1px solid #9aa891;
+      border-radius: 0;
+      line-height: 1.5;
+    }
+    main.schedule-case .status::before { background: var(--bureau-olive); }
+    main.schedule-case .hero-grid { gap: 24px; margin-bottom: 54px; }
+    main.schedule-case .hero-image {
+      padding: 12px;
+      background: var(--bureau-sage);
+      border: 1px solid #91a08a;
+      box-shadow: 4px 4px 0 rgba(52, 61, 55, .08);
+    }
+    main.schedule-case .hero-image img {
+      border: 1px solid rgba(52, 61, 55, .22);
+    }
+    main.schedule-case .caption {
+      color: #5e695f;
+      font-size: .8rem;
+      line-height: 1.5;
+    }
+    main.schedule-case .facts { gap: 9px; }
+    main.schedule-case .fact,
+    main.schedule-case .panel,
+    main.schedule-case .frame-card {
+      color: var(--bureau-ink);
+      background: rgba(243, 241, 232, .8);
+      border: 1px solid var(--bureau-line);
+      border-radius: 0;
+      box-shadow: 2px 3px 0 rgba(52, 61, 55, .045);
+    }
+    main.schedule-case .fact { padding: 14px; }
+    main.schedule-case .fact .label {
+      color: var(--bureau-olive);
+      font-size: .7rem;
+      font-weight: 750;
+      letter-spacing: .055em;
+      text-transform: uppercase;
+    }
+    main.schedule-case .section {
+      padding: 30px 0 48px;
+      border-top: 1px solid var(--bureau-line);
+    }
+    main.schedule-case .section-head { margin-bottom: 22px; }
+    main.schedule-case .section-head p { color: var(--bureau-muted); }
+    main.schedule-case .number,
+    main.schedule-case .caption-label {
+      color: var(--bureau-olive);
+      font-size: .68rem;
+      letter-spacing: .09em;
+    }
+    main.schedule-case .three,
+    main.schedule-case .two { gap: 12px; }
+    main.schedule-case .pipeline { gap: 8px; }
+    main.schedule-case .pipeline-step {
+      border-top: 3px solid var(--bureau-olive);
+      background: var(--bureau-sage);
+    }
+    main.schedule-case .pipeline-step::before { color: var(--bureau-olive); }
+    main.schedule-case .pipeline-step span { color: #49564a; }
+    main.schedule-case .pipeline-step strong { color: var(--bureau-ink); }
+    main.schedule-case .code-flow {
+      color: #e2e8dc;
+      background: #303e33;
+      border-color: #63715e;
+    }
+    main.schedule-case .frame-card { padding: 11px; }
+    main.schedule-case .frame-card img {
+      background: #d7ddcf;
+      border: 1px solid rgba(52, 61, 55, .16);
+    }
+    main.schedule-case li { color: var(--bureau-muted); }
+    main.schedule-case code {
+      color: #35452f;
+      background: #dce1d4;
+      border-radius: 0;
+    }
+    main.schedule-case .note {
+      padding: 12px 15px;
+      color: #435045;
+      background: rgba(194, 202, 187, .34);
+      border-left: 3px solid var(--bureau-olive);
+    }
+    main.schedule-case .notice {
+      padding: 18px;
+      background: #eee1d9;
+      border: 1px solid #b98472;
+      border-left: 5px solid var(--bureau-terra);
+      border-radius: 0;
+    }
+    main.schedule-case .notice h3 { color: #813f32; }
+    main.schedule-case .notice p { color: #604d45; }
+    main.schedule-case .links { margin-top: 24px; }
+    main.schedule-case .link {
+      padding: 10px 14px;
+      color: #34492e;
+      background: rgba(243, 241, 232, .7);
+      border: 1px solid #899783;
+      border-radius: 0;
+      transition: background-color .18s ease, color .18s ease;
+    }
+    main.schedule-case .link:hover {
+      color: #f3f1e8;
+      background: var(--bureau-olive);
+      text-decoration: none;
+    }
+    body.schedule-bureau footer {
+      color: #c4cdc0;
+      border-color: #445247;
+    }
+    @media (max-width: 850px) {
+      main.schedule-case.wrap {
+        width: min(calc(100% - 28px), 1160px);
+        margin: 22px auto 48px;
+        padding: 28px 24px 36px;
+      }
+    }
+    @media (max-width: 600px) {
+      main.schedule-case.wrap { padding: 22px 16px 28px; }
+      main.schedule-case::before { font-size: .6rem; letter-spacing: .045em; margin-bottom: 24px; }
+      main.schedule-case h1 { font-size: clamp(2.25rem, 10.4vw, 3.5rem); }
+      main.schedule-case .pipeline { grid-template-columns: 1fr 1fr; }
+      main.schedule-case .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main.schedule-case .link { transition: none; }
+    }
+
   </style>
 </head>
-<body>
+<body class="schedule-bureau">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
   <header>
     <div class="wrap">
@@ -97,7 +320,7 @@
     </div>
   </header>
 
-  <main id="main" class="wrap">
+  <main id="main" class="wrap schedule-case">
     <section aria-labelledby="case-title">
       <div class="eyebrow">CASE 003 / Software / Windows application</div>
       <h1 id="case-title">MTUCI Schedule Assistant</h1>
