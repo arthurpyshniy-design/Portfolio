@@ -187,7 +187,7 @@
           <div><span class="section-index">03 / АРХИТЕКТУРА</span><h2 id="architecture-title">Индекс и отдельные кейсы</h2></div>
           <p class="section-intro">Структура намеренно простая: главная страница ведёт к опубликованным подробным кейсам и кратким записям каталога. Эта схема описывает структуру файлов и ссылок, а не динамический поток данных.</p>
         </div>
-        <div class="architecture" role="img" aria-label="Архитектура статического портфолио: index.html ведёт к двум подробным страницам portfolio-case.html и xiaomi-watch-s5.html; дизайн-система и README документируют правила и публикацию.">
+        <div class="architecture" role="img" aria-label="Архитектура статического портфолио: index.html ведёт к трём подробным страницам portfolio-case.html, xiaomi-watch-s5.html и mtuci-schedule-assistant.html; дизайн-система и README документируют правила и публикацию.">
           <div class="arch-stack">
             <div class="arch-node primary"><code>index.html</code><strong>Главная / архив</strong><small>Избранный проект, каталог, принципы</small></div>
             <div class="arch-node"><code>DESIGN_SYSTEM.md</code><strong>Правила системы</strong><small>Визуальная иерархия, статусы, проверка</small></div>
@@ -197,7 +197,9 @@
           <div class="arch-stack">
             <div class="arch-node secondary"><code>portfolio-case.html</code><strong>CASE 002 / этот кейс</strong><small>Сайт как проект: решения и ограничения</small></div>
             <div class="arch-node"><code>xiaomi-watch-s5.html</code><strong>CASE 001 / визуальная работа</strong><small>Отдельный кейс с изображениями процесса</small></div>
-            <div class="arch-node"><code>assets/watchface/</code><strong>Материалы кейса</strong><small>Отобранные кадры исходного процесса</small></div>
+            <div class="arch-node"><code>mtuci-schedule-assistant.html</code><strong>CASE 003 / программный проект</strong><small>Инженерный кейс: данные, интерфейс и проверки</small></div>
+            <div class="arch-node"><code>assets/watchface/</code><strong>Материалы циферблата</strong><small>Отобранные кадры исходного процесса</small></div>
+            <div class="arch-node"><code>assets/mtuci-schedule-assistant/</code><strong>Материалы Schedule Assistant</strong><small>Скриншоты приложения и макетов Figma</small></div>
           </div>
         </div>
         <p class="section-intro" style="margin-top:12px">Реализация без сборщика: страницы самостоятельны, а стили частично дублируются. Дизайн-система задаёт правила, но пока не обеспечивает их автоматическое применение из общего CSS-файла.</p>
@@ -252,7 +254,11 @@
           </article>
           <article class="timeline-item">
             <div class="timeline-date">03 DEC 2026 / 08</div>
-            <div class="timeline-content"><h3>Ранние записи и история возврата</h3><p>Уточнено назначение сайта: в каталоге можно сохранять идеи, прототипы, приостановленные и завершённые работы. GitHub остаётся местом для исходников и технической истории; сайт — для контекста, значимых этапов и следующего шага. Счётчик синхронизирован с двумя текущими дополнительными карточками, а шаблон новой записи вынесен в <a href="https://github.com/arthurpyshniy-design/Portfolio/blob/main/PROJECT_ENTRY_TEMPLATE.md">PROJECT_ENTRY_TEMPLATE.md ↗</a>.</p></div>
+            <div class="timeline-content"><h3>Ранние записи и история возврата</h3><p>Уточнено назначение сайта: в каталоге можно сохранять идеи, прототипы, приостановленные и завершённые работы. GitHub остаётся местом для исходников и технической истории; сайт — для контекста, значимых этапов и следующего шага. На тот момент счётчик был синхронизирован с двумя дополнительными карточками; шаблон новой записи вынесен в <a href="https://github.com/arthurpyshniy-design/Portfolio/blob/main/PROJECT_ENTRY_TEMPLATE.md">PROJECT_ENTRY_TEMPLATE.md ↗</a>.</p></div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">05 DEC 2026 / 09</div>
+            <div class="timeline-content"><h3>Добавлен инженерный кейс Schedule Assistant</h3><p>Каталог расширен записью MTUCI Schedule Assistant. Для него опубликована отдельная страница с ограничениями, схемой потока данных, скриншотами работающего EXE и макета Figma, выполненными ручными проверками и границами версии 1.0.0. Исходный репозиторий проекта и бинарный релиз остаются приватными. <a href="https://github.com/arthurpyshniy-design/Portfolio/commit/bc46dd70b5116e994b65d5113322170e3faa517d">Коммит добавления кейса ↗</a></p></div>
           </article>
         </div>
       </section>
@@ -290,12 +296,13 @@
           <p class="section-intro">Сайт выполняет роль публичного индекса и документирует собственную эволюцию: от минимальной главной до редакционного архива с избранным кейсом, карточками разных типов содержания и отдельной дизайн-системой. Это рабочая опубликованная версия, а не результат полного аудита доступности или производительности.</p>
         </div>
         <div class="two">
-          <article class="panel"><div class="number">CURRENT RESULT</div><h3>Рабочая основа</h3><ul class="list"><li>публичная главная страница, один избранный проект и две дополнительные записи каталога;</li><li>два подробных кейса: сайт и циферблат;</li><li>документированная дизайн-система, инструкция публикации и шаблон архивной записи для новых проектов;</li><li>история изменений, доступная в Git.</li></ul></article>
-          <article class="panel"><div class="number">NEXT VALIDATION</div><h3>Следующие полезные шаги</h3><ul class="list"><li>проверить обе подробные страницы на мобильной ширине — главная уже просмотрена автором на телефоне;</li><li>отдельно пройти все ссылки и навигацию только клавиатурой;</li><li>проверить увеличение текста, alt-тексты и контраст;</li><li>проверить страницу при ширинах 320, 375, 768 и 1280 CSS px и зафиксировать результаты;</li><li>по необходимости выполнить Lighthouse и сохранить результаты с датой;</li><li>использовать шаблон при появлении новых проектов и обновлять сайт на значимых этапах, а не после каждого коммита;</li><li>не добавлять функции, пока не выявлена реальная проблема.</li></ul></article>
+          <article class="panel"><div class="number">CURRENT RESULT</div><h3>Рабочая основа</h3><ul class="list"><li>публичная главная страница, один избранный проект и три дополнительные записи каталога;</li><li>три подробных кейса: сайт, циферблат и MTUCI Schedule Assistant;</li><li>документированная дизайн-система, инструкция публикации и шаблон архивной записи для новых проектов;</li><li>история изменений, доступная в Git.</li></ul></article>
+          <article class="panel"><div class="number">NEXT VALIDATION</div><h3>Следующие полезные шаги</h3><ul class="list"><li>проверить все три подробные страницы на мобильной ширине — главная уже просмотрена автором на телефоне;</li><li>отдельно пройти все ссылки и навигацию только клавиатурой;</li><li>проверить увеличение текста, alt-тексты и контраст;</li><li>проверить страницу при ширинах 320, 375, 768 и 1280 CSS px и зафиксировать результаты;</li><li>по необходимости выполнить Lighthouse и сохранить результаты с датой;</li><li>использовать шаблон при появлении новых проектов и обновлять сайт на значимых этапах, а не после каждого коммита;</li><li>не добавлять функции, пока не выявлена реальная проблема.</li></ul></article>
         </div>
         <div class="links">
           <a class="link" href="index.html">← Вернуться к Portfolio</a>
           <a class="link" href="xiaomi-watch-s5.html">Открыть CASE 001 ↗</a>
+          <a class="link" href="mtuci-schedule-assistant.html">Открыть CASE 003 ↗</a>
           <a class="link" href="https://github.com/arthurpyshniy-design/Portfolio">Исходный код ↗</a>
           <a class="link" href="https://github.com/arthurpyshniy-design/Portfolio/commits/main">История изменений ↗</a>
         </div>
